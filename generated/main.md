@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.0.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.0.1"
 
   # also any inputs for the module (see below)
 }
@@ -133,10 +133,16 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.0.1 (2023-12-05)
+* PR [#2](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/2) - Attempt fixing random_passwd logic
+
+```
+Logic is currently invalid, attempting a fix
+```
+
 ## 1.0.0 (2023-11-30)
 * PR [#1](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/1) - Add outline for v1 module
 
 ```
 Create v1 tag for existing VM module
 ```
-
