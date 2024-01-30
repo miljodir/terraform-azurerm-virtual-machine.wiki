@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.0.1"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.0.2"
 
   # also any inputs for the module (see below)
 }
@@ -133,6 +133,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.0.2 (2024-01-30)
+* PR [#3](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/3) - adds principle type to role assignment
+
+```
+- adds `principal_type` to `azurerm_role_assignment.role`
+```
+
 ## 1.0.1 (2023-12-05)
 * PR [#2](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/2) - Attempt fixing random_passwd logic
 
