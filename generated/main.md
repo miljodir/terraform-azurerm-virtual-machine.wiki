@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.0.2"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.0.3"
 
   # also any inputs for the module (see below)
 }
@@ -75,7 +75,7 @@ No modules.
 | <a name="input_allow_extension_operations"></a> [allow\_extension\_operations](#input\_allow\_extension\_operations) | Enable or disable VM extension operations? Defaults to true. | `bool` | `true` | no |
 | <a name="input_availability_set_id"></a> [availability\_set\_id](#input\_availability\_set\_id) | Attach the vm to a availability set. Only 'availability\_zone' or 'availability\_set\_id' can be used | `string` | `null` | no |
 | <a name="input_availability_zone"></a> [availability\_zone](#input\_availability\_zone) | Set to a zone if you want the vm placed in a specific availability zone. One module instance supports only a single zone. | `number` | `null` | no |
-| <a name="input_avd_register_session_host"></a> [avd\_register\_session\_host](#input\_avd\_register\_session\_host) | Register VM to a host pool. Only works for Windows VMs and it needs to be aad joined | <pre>object({<br>    module_url              = optional(string, "https://wvdportalstorageblob.blob.core.windows.net/galleryartifacts/Configuration_02-23-2022.zip")<br>    host_pool_name          = string<br>    registration_info_token = string<br>  })</pre> | `null` | no |
+| <a name="input_avd_register_session_host"></a> [avd\_register\_session\_host](#input\_avd\_register\_session\_host) | Register VM to a host pool. Only works for Windows VMs and it needs to be aad joined | <pre>object({<br>    module_url              = optional(string, "https://wvdportalstorageblob.blob.core.windows.net/galleryartifacts/Configuration_02-23-2022.zip")<br>    host_pool_name          = string<br>    registration_info_token = string<br>    aad_join                = optional(bool, true)<br>  })</pre> | `null` | no |
 | <a name="input_bypass_platform_safety_checks_on_user_schedule_enabled"></a> [bypass\_platform\_safety\_checks\_on\_user\_schedule\_enabled](#input\_bypass\_platform\_safety\_checks\_on\_user\_schedule\_enabled) | Set to true if platform safety checks should be bypassed on user schedule. Defaults to false. | `bool` | `false` | no |
 | <a name="input_custom_image"></a> [custom\_image](#input\_custom\_image) | Provide the custom image to this module if the default variants are not sufficient | <pre>object({<br>    publisher = string<br>    offer     = string<br>    sku       = string<br>    version   = optional(string, "latest")<br>  })</pre> | `null` | no |
 | <a name="input_custom_script_extension"></a> [custom\_script\_extension](#input\_custom\_script\_extension) | Run a custom script on VM. See https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/custom-script-windows for more information. Also works for Linux VMs. | <pre>object({<br>    command_to_execute     = string<br>    script_urls            = list(string)<br>    rerun_script_extension = optional(number, 0)<br>  })</pre> | `null` | no |
@@ -133,6 +133,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.0.3 (2024-02-03)
+* PR [#4](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/4) - avd: make aadJoin optional
+
+```
+Makes aadJoin attribute optional in order to support domain joined vs
+```
+
 ## 1.0.2 (2024-01-30)
 * PR [#3](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/3) - adds principle type to role assignment
 
