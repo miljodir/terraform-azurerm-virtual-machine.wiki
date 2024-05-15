@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.1.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.2.0"
 
   # also any inputs for the module (see below)
 }
@@ -26,16 +26,14 @@ module "main" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.5 |
-| <a name="requirement_azapi"></a> [azapi](#requirement\_azapi) | ~>1.7 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 3.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 3.103 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.5 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_azapi"></a> [azapi](#provider\_azapi) | ~>1.7 |
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 3.0 |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 3.103 |
 | <a name="provider_random"></a> [random](#provider\_random) | ~> 3.5 |
 | <a name="provider_tls"></a> [tls](#provider\_tls) | n/a |
 
@@ -47,7 +45,6 @@ No modules.
 
 | Name | Type |
 |------|------|
-| [azapi_resource.win_vm](https://registry.terraform.io/providers/azure/azapi/latest/docs/resources/resource) | resource |
 | [azurerm_linux_virtual_machine.linux_vm](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_virtual_machine) | resource |
 | [azurerm_maintenance_assignment_virtual_machine.main](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/maintenance_assignment_virtual_machine) | resource |
 | [azurerm_managed_disk.datadisks_create](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/managed_disk) | resource |
@@ -72,6 +69,7 @@ No modules.
 | <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | A container that holds related resources for an Azure solution | `string` | n/a | yes |
 | <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | The ID of the subnet that the VM should use | `string` | n/a | yes |
 | <a name="input_virtual_machine_name"></a> [virtual\_machine\_name](#input\_virtual\_machine\_name) | The name of the virtual machine. Max 15 characters if os\_flavor is set to `windows` | `string` | n/a | yes |
+| <a name="input_additional_capabilities"></a> [additional\_capabilities](#input\_additional\_capabilities) | Additional capabilities for the VM | <pre>object({<br>    ultra_ssd_enabled   = optional(bool, false)<br>    hibernation_enabled = optional(bool, true)<br>  })</pre> | `null` | no |
 | <a name="input_admin_password"></a> [admin\_password](#input\_admin\_password) | The Password which should be used for the local-administrator on this Virtual Machine | `string` | `null` | no |
 | <a name="input_admin_ssh_key_data"></a> [admin\_ssh\_key\_data](#input\_admin\_ssh\_key\_data) | specify the path to the existing SSH key to authenticate Linux virtual machine | `string` | `null` | no |
 | <a name="input_admin_username"></a> [admin\_username](#input\_admin\_username) | The username of the local administrator used for the Virtual Machine. | `string` | `"sysadmin"` | no |
@@ -117,7 +115,6 @@ No modules.
 | <a name="input_tags"></a> [tags](#input\_tags) | A map of tags to add to all resources | `map(string)` | `null` | no |
 | <a name="input_timezone"></a> [timezone](#input\_timezone) | Time zone for virtual machine. Defaults to 'W. Europe Standard Time'. https://jackstromberg.com/2017/01/list-of-time-zones-consumed-by-azure/ | `string` | `"W. Europe Standard Time"` | no |
 | <a name="input_type_handler_version"></a> [type\_handler\_version](#input\_type\_handler\_version) | Type handler version of the VM extension to use. Defaults to 2.2 on Windows and 1.1 on Linux | `string` | `null` | no |
-| <a name="input_use_azapi"></a> [use\_azapi](#input\_use\_azapi) | Set to true if you want to use azapi to create the VM | `bool` | `false` | no |
 | <a name="input_virtual_machine_size"></a> [virtual\_machine\_size](#input\_virtual\_machine\_size) | The Virtual Machine SKU for the Virtual Machine, Default is Standard\_B2s | `string` | `"Standard_B2s"` | no |
 | <a name="input_vm_extension"></a> [vm\_extension](#input\_vm\_extension) | Argument to create `azurerm_virtual_machine_extension` resource, the argument descriptions could be found at [the document](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_machine_extension). | <pre>object({<br>    name                        = string<br>    publisher                   = string<br>    type                        = string<br>    type_handler_version        = string<br>    auto_upgrade_minor_version  = optional(bool)<br>    automatic_upgrade_enabled   = optional(bool)<br>    failure_suppression_enabled = optional(bool, false)<br>    settings                    = optional(string)<br>    protected_settings          = optional(string)<br>    protected_settings_from_key_vault = optional(object({<br>      secret_url      = string<br>      source_vault_id = string<br>    }))<br>  })</pre> | `null` | no |
 | <a name="input_volume_type"></a> [volume\_type](#input\_volume\_type) | Value for which disks to encrypt. Defaults to All. | `string` | `"All"` | no |
@@ -137,6 +134,15 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.2.0 (2024-05-15)
+* PR [#7](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/7) - Remove dependency on azapi
+
+```
+- Removes depdency on azapi provider
+- Supports hibernation_enabled feature
+- Adds placeholder for ubuntu24_04 image
+```
+
 ## 1.1.0 (2024-02-15)
 * PR [#6](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/6) - Support mdmid and azapi_vm
 
