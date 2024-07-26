@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.2.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.2.1"
 
   # also any inputs for the module (see below)
 }
@@ -134,6 +134,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.2.1 (2024-07-26)
+* PR [#8](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/8) - nic: fix deprecated attributes
+
+```
+Removes attributes which will be removed in azurerm 4.0 provider
+```
+
 ## 1.2.0 (2024-05-15)
 * PR [#7](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/7) - Remove dependency on azapi
 
