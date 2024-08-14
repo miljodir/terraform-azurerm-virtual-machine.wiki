@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.2.1"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.3.0"
 
   # also any inputs for the module (see below)
 }
@@ -111,6 +111,7 @@ No modules.
 | <a name="input_private_ip_address"></a> [private\_ip\_address](#input\_private\_ip\_address) | The Static IP Address which should be used. This is valid only when `private_ip_address_allocation` is set to `Static` | `string` | `null` | no |
 | <a name="input_private_ip_address_allocation_type"></a> [private\_ip\_address\_allocation\_type](#input\_private\_ip\_address\_allocation\_type) | The allocation method used for the Private IP Address. Possible values are Dynamic and Static. | `string` | `"Dynamic"` | no |
 | <a name="input_provision_vm_agent"></a> [provision\_vm\_agent](#input\_provision\_vm\_agent) | Enable or disable provision of VM agent? Defaults to true. | `bool` | `true` | no |
+| <a name="input_secure_boot_enabled"></a> [secure\_boot\_enabled](#input\_secure\_boot\_enabled) | Enable or disable Secure Boot for the VM. | `bool` | `true` | no |
 | <a name="input_source_image_id"></a> [source\_image\_id](#input\_source\_image\_id) | The ID of an Image which each Virtual Machine should be based on | `string` | `null` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | A map of tags to add to all resources | `map(string)` | `null` | no |
 | <a name="input_timezone"></a> [timezone](#input\_timezone) | Time zone for virtual machine. Defaults to 'W. Europe Standard Time'. https://jackstromberg.com/2017/01/list-of-time-zones-consumed-by-azure/ | `string` | `"W. Europe Standard Time"` | no |
@@ -118,7 +119,8 @@ No modules.
 | <a name="input_virtual_machine_size"></a> [virtual\_machine\_size](#input\_virtual\_machine\_size) | The Virtual Machine SKU for the Virtual Machine, Default is Standard\_B2s | `string` | `"Standard_B2s"` | no |
 | <a name="input_vm_extension"></a> [vm\_extension](#input\_vm\_extension) | Argument to create `azurerm_virtual_machine_extension` resource, the argument descriptions could be found at [the document](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_machine_extension). | <pre>object({<br>    name                        = string<br>    publisher                   = string<br>    type                        = string<br>    type_handler_version        = string<br>    auto_upgrade_minor_version  = optional(bool)<br>    automatic_upgrade_enabled   = optional(bool)<br>    failure_suppression_enabled = optional(bool, false)<br>    settings                    = optional(string)<br>    protected_settings          = optional(string)<br>    protected_settings_from_key_vault = optional(object({<br>      secret_url      = string<br>      source_vault_id = string<br>    }))<br>  })</pre> | `null` | no |
 | <a name="input_volume_type"></a> [volume\_type](#input\_volume\_type) | Value for which disks to encrypt. Defaults to All. | `string` | `"All"` | no |
-| <a name="input_windows_distribution_name"></a> [windows\_distribution\_name](#input\_windows\_distribution\_name) | Variable to pick an OS flavour for Windows based VM. | `string` | `"windows2022dc"` | no |
+| <a name="input_vtpm_enabled"></a> [vtpm\_enabled](#input\_vtpm\_enabled) | Enable or disable Virtual Trusted Platform Module (vTPM) for the VM. | `bool` | `true` | no |
+| <a name="input_windows_distribution_name"></a> [windows\_distribution\_name](#input\_windows\_distribution\_name) | Variable to pick an OS flavour for Windows based VM. | `string` | `"windows2022azhotpatch"` | no |
 
 ## Outputs
 
@@ -134,6 +136,16 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.3.0 (2024-08-14)
+* PR [#9](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/9) - Support settings for vtpm and secure boot
+
+```
+- **Add settings for vtpm and secure boot**
+- **Secure boot for new vms, ignore for existing**
+- **Default to hotpatch edition of win server**
+- **Enable hotpatch if hotpatch sku is used**
+```
+
 ## 1.2.1 (2024-07-26)
 * PR [#8](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/8) - nic: fix deprecated attributes
 
