@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.3.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.3.1"
 
   # also any inputs for the module (see below)
 }
@@ -136,6 +136,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.3.1 (2024-08-29)
+* PR [#10](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/10) - fixes hotpatching_enabled being set to true
+
+```
+fixes hotpatching_enabled being set to true when custom image is supplied and there are no changes to windows_distribution_name
+```
+
 ## 1.3.0 (2024-08-14)
 * PR [#9](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/9) - Support settings for vtpm and secure boot
 
