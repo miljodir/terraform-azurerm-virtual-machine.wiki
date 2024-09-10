@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.3.2"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.4.0"
 
   # also any inputs for the module (see below)
 }
@@ -99,7 +99,7 @@ No modules.
 | <a name="input_host_name"></a> [host\_name](#input\_host\_name) | Override the hostname of the virtual machine. | `string` | `null` | no |
 | <a name="input_ipconfig_name"></a> [ipconfig\_name](#input\_ipconfig\_name) | Name of ipconfig if applicable. Defaults to ipconfig01. | `string` | `"ipconfig01"` | no |
 | <a name="input_license_type"></a> [license\_type](#input\_license\_type) | Specifies the type of on-premise license which should be used for this Virtual Machine. Possible values are None, Windows\_Client and Windows\_Server. | `string` | `"None"` | no |
-| <a name="input_linux_distribution_name"></a> [linux\_distribution\_name](#input\_linux\_distribution\_name) | Variable to pick an OS flavour for Linux based VM. | `string` | `"ubuntu2204"` | no |
+| <a name="input_linux_distribution_name"></a> [linux\_distribution\_name](#input\_linux\_distribution\_name) | Variable to pick an OS flavour for Linux based VM. | `string` | `"ubuntu2404"` | no |
 | <a name="input_location"></a> [location](#input\_location) | The Azure Region in which all resources should be created | `string` | `"norwayeast"` | no |
 | <a name="input_maintenance_configuration_id"></a> [maintenance\_configuration\_id](#input\_maintenance\_configuration\_id) | The ID of the Maintenance Configuration to use for this Virtual Machine. patch\_mode must be set to AutomaticByPlatform. | `string` | `null` | no |
 | <a name="input_managed_identity_roles"></a> [managed\_identity\_roles](#input\_managed\_identity\_roles) | List of roles to assign to the managed identity | <pre>map(object({<br>    role_definition_name = string<br>    scope                = string<br>  }))</pre> | `{}` | no |
@@ -136,6 +136,14 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.4.0 (2024-09-10)
+* PR [#12](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/12) - Change defaults for new Linux VMs
+
+```
+- **Change default algorithm to ED25519**
+- **Default to ubuntu2404**
+```
+
 ## 1.3.2 (2024-09-02)
 * PR [#11](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/11) - Multi-repo update: Ensure terraform uses azurerm 4.0 provider
 
