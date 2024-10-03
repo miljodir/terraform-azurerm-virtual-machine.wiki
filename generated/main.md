@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.4.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.5.0"
 
   # also any inputs for the module (see below)
 }
@@ -136,6 +136,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.5.0 (2024-10-03)
+* PR [#13](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/13) - adds support for changing os disk size on win vms
+
+```
+adds support for changing os disk size on win vms
+```
+
 ## 1.4.0 (2024-09-10)
 * PR [#12](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/12) - Change defaults for new Linux VMs
 
