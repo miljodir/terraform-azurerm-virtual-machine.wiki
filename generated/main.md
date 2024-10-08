@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.5.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.6.0"
 
   # also any inputs for the module (see below)
 }
@@ -77,7 +77,7 @@ No modules.
 | <a name="input_availability_set_id"></a> [availability\_set\_id](#input\_availability\_set\_id) | Attach the vm to a availability set. Only 'availability\_zone' or 'availability\_set\_id' can be used | `string` | `null` | no |
 | <a name="input_availability_zone"></a> [availability\_zone](#input\_availability\_zone) | Set to a zone if you want the vm placed in a specific availability zone. One module instance supports only a single zone. | `number` | `null` | no |
 | <a name="input_avd_register_session_host"></a> [avd\_register\_session\_host](#input\_avd\_register\_session\_host) | Register VM to a host pool. Only works for Windows VMs and it needs to be aad joined | <pre>object({<br>    module_url              = optional(string, "https://wvdportalstorageblob.blob.core.windows.net/galleryartifacts/Configuration_02-23-2022.zip")<br>    host_pool_name          = string<br>    registration_info_token = string<br>    aad_join                = optional(bool, true)<br>  })</pre> | `null` | no |
-| <a name="input_bypass_platform_safety_checks_on_user_schedule_enabled"></a> [bypass\_platform\_safety\_checks\_on\_user\_schedule\_enabled](#input\_bypass\_platform\_safety\_checks\_on\_user\_schedule\_enabled) | Set to true if platform safety checks should be bypassed on user schedule. Defaults to false. | `bool` | `false` | no |
+| <a name="input_bypass_platform_safety_checks_on_user_schedule_enabled"></a> [bypass\_platform\_safety\_checks\_on\_user\_schedule\_enabled](#input\_bypass\_platform\_safety\_checks\_on\_user\_schedule\_enabled) | Set to true if platform safety checks should be bypassed on user schedule. Defaults to false. | `bool` | `true` | no |
 | <a name="input_custom_image"></a> [custom\_image](#input\_custom\_image) | Provide the custom image to this module if the default variants are not sufficient | <pre>object({<br>    publisher = string<br>    offer     = string<br>    sku       = string<br>    version   = optional(string, "latest")<br>  })</pre> | `null` | no |
 | <a name="input_custom_script_extension"></a> [custom\_script\_extension](#input\_custom\_script\_extension) | Run a custom script on VM. See https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/custom-script-windows for more information. Also works for Linux VMs. | <pre>object({<br>    command_to_execute     = string<br>    script_urls            = list(string)<br>    rerun_script_extension = optional(number, 0)<br>  })</pre> | `null` | no |
 | <a name="input_datadisks"></a> [datadisks](#input\_datadisks) | The disks to create and attach | <pre>map(object({<br>    size          = string<br>    type          = string<br>    caching       = string<br>    lun           = number<br>    override_name = optional(string, null)<br>  }))</pre> | `{}` | no |
@@ -97,6 +97,7 @@ No modules.
 | <a name="input_encryption_key_vault_uri"></a> [encryption\_key\_vault\_uri](#input\_encryption\_key\_vault\_uri) | Key vault uri if encrypting disks. Must be in same subscription. | `string` | `null` | no |
 | <a name="input_generate_admin_ssh_key"></a> [generate\_admin\_ssh\_key](#input\_generate\_admin\_ssh\_key) | Generates a secure private key and encodes it as PEM. | `bool` | `true` | no |
 | <a name="input_host_name"></a> [host\_name](#input\_host\_name) | Override the hostname of the virtual machine. | `string` | `null` | no |
+| <a name="input_hotpatching_enabled"></a> [hotpatching\_enabled](#input\_hotpatching\_enabled) | Enable or disable hotpatching for the VM. Defaults to false. | `bool` | `false` | no |
 | <a name="input_ipconfig_name"></a> [ipconfig\_name](#input\_ipconfig\_name) | Name of ipconfig if applicable. Defaults to ipconfig01. | `string` | `"ipconfig01"` | no |
 | <a name="input_license_type"></a> [license\_type](#input\_license\_type) | Specifies the type of on-premise license which should be used for this Virtual Machine. Possible values are None, Windows\_Client and Windows\_Server. | `string` | `"None"` | no |
 | <a name="input_linux_distribution_name"></a> [linux\_distribution\_name](#input\_linux\_distribution\_name) | Variable to pick an OS flavour for Linux based VM. | `string` | `"ubuntu2404"` | no |
@@ -107,7 +108,8 @@ No modules.
 | <a name="input_os_disk_size_gb"></a> [os\_disk\_size\_gb](#input\_os\_disk\_size\_gb) | Override the OS disk size the size used in the image this Virtual Machine is sourced from. | `number` | `null` | no |
 | <a name="input_os_disk_storage_account_type"></a> [os\_disk\_storage\_account\_type](#input\_os\_disk\_storage\_account\_type) | The Type of Storage Account which should back this the Internal OS Disk. Possible values include Standard\_LRS, StandardSSD\_LRS and Premium\_LRS. | `string` | `"Premium_LRS"` | no |
 | <a name="input_os_flavor"></a> [os\_flavor](#input\_os\_flavor) | Specify the flavor of the operating system image to deploy Virtual Machine. Valid values are `windows` and `linux` | `string` | `"windows"` | no |
-| <a name="input_patch_mode"></a> [patch\_mode](#input\_patch\_mode) | Possible values are Manual, AutomaticByOS, AutomaticByPlatform and ImageDefault. Defaults to AutomaticByOs. | `string` | `"AutomaticByOS"` | no |
+| <a name="input_patch_assessment_mode"></a> [patch\_assessment\_mode](#input\_patch\_assessment\_mode) | Possible values are ImageDefault, AutomaticByPlatform | `string` | `"AutomaticByPlatform"` | no |
+| <a name="input_patch_mode"></a> [patch\_mode](#input\_patch\_mode) | Possible values are Manual, AutomaticByOS, AutomaticByPlatform and ImageDefault | `string` | `"AutomaticByPlatform"` | no |
 | <a name="input_private_ip_address"></a> [private\_ip\_address](#input\_private\_ip\_address) | The Static IP Address which should be used. This is valid only when `private_ip_address_allocation` is set to `Static` | `string` | `null` | no |
 | <a name="input_private_ip_address_allocation_type"></a> [private\_ip\_address\_allocation\_type](#input\_private\_ip\_address\_allocation\_type) | The allocation method used for the Private IP Address. Possible values are Dynamic and Static. | `string` | `"Dynamic"` | no |
 | <a name="input_provision_vm_agent"></a> [provision\_vm\_agent](#input\_provision\_vm\_agent) | Enable or disable provision of VM agent? Defaults to true. | `bool` | `true` | no |
@@ -136,6 +138,17 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.6.0 (2024-10-08)
+* PR [#14](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/14) - change default values for patch related arguments
+
+```
+adds variables for:
+- patch_assessment_mode
+- hotpatching_enabled
+
+changes defaults to align with Azure Update Manager configuration and policies
+```
+
 ## 1.5.0 (2024-10-03)
 * PR [#13](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/13) - adds support for changing os disk size on win vms
 
