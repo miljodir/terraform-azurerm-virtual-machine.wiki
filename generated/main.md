@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.6.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.7.0"
 
   # also any inputs for the module (see below)
 }
@@ -122,7 +122,7 @@ No modules.
 | <a name="input_vm_extension"></a> [vm\_extension](#input\_vm\_extension) | Argument to create `azurerm_virtual_machine_extension` resource, the argument descriptions could be found at [the document](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_machine_extension). | <pre>object({<br>    name                        = string<br>    publisher                   = string<br>    type                        = string<br>    type_handler_version        = string<br>    auto_upgrade_minor_version  = optional(bool)<br>    automatic_upgrade_enabled   = optional(bool)<br>    failure_suppression_enabled = optional(bool, false)<br>    settings                    = optional(string)<br>    protected_settings          = optional(string)<br>    protected_settings_from_key_vault = optional(object({<br>      secret_url      = string<br>      source_vault_id = string<br>    }))<br>  })</pre> | `null` | no |
 | <a name="input_volume_type"></a> [volume\_type](#input\_volume\_type) | Value for which disks to encrypt. Defaults to All. | `string` | `"All"` | no |
 | <a name="input_vtpm_enabled"></a> [vtpm\_enabled](#input\_vtpm\_enabled) | Enable or disable Virtual Trusted Platform Module (vTPM) for the VM. | `bool` | `true` | no |
-| <a name="input_windows_distribution_name"></a> [windows\_distribution\_name](#input\_windows\_distribution\_name) | Variable to pick an OS flavour for Windows based VM. | `string` | `"windows2022azhotpatch"` | no |
+| <a name="input_windows_distribution_name"></a> [windows\_distribution\_name](#input\_windows\_distribution\_name) | Variable to pick an OS flavour for Windows based VM. | `string` | `"windows2025az"` | no |
 
 ## Outputs
 
@@ -138,6 +138,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.7.0 (2024-11-06)
+* PR [#16](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/16) - windows: default to server 2025
+
+```
+Default new windows VMs to use windows 2025 azure edition
+```
+
 ## 1.6.0 (2024-10-08)
 * PR [#14](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/14) - change default values for patch related arguments
 
