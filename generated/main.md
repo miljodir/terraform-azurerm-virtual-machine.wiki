@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.7.1"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.7.2"
 
   # also any inputs for the module (see below)
 }
@@ -139,6 +139,14 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.7.2 (2025-01-27)
+* PR [#15](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/15) - windows: update aad vm extension to v2
+
+```
+Updates vm extension to latest version
+no answer given on why this is a major bump, but have not found issues yet.
+```
+
 ## 1.7.1 (2024-11-22)
 * PR [#17](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/17) - adds argument vm_agent_platform_updates_enabled
 
