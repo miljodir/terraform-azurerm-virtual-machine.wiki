@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.7.2"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.7.3"
 
   # also any inputs for the module (see below)
 }
@@ -119,7 +119,7 @@ No modules.
 | <a name="input_timezone"></a> [timezone](#input\_timezone) | Time zone for virtual machine. Defaults to 'W. Europe Standard Time'. https://jackstromberg.com/2017/01/list-of-time-zones-consumed-by-azure/ | `string` | `"W. Europe Standard Time"` | no |
 | <a name="input_type_handler_version"></a> [type\_handler\_version](#input\_type\_handler\_version) | Type handler version of the VM extension to use. Defaults to 2.2 on Windows and 1.1 on Linux | `string` | `null` | no |
 | <a name="input_virtual_machine_size"></a> [virtual\_machine\_size](#input\_virtual\_machine\_size) | The Virtual Machine SKU for the Virtual Machine, Default is Standard\_B2s | `string` | `"Standard_B2s"` | no |
-| <a name="input_vm_agent_platform_updates_enabled"></a> [vm\_agent\_platform\_updates\_enabled](#input\_vm\_agent\_platform\_updates\_enabled) | Enable or disable VM Agent platform updates. Defaults to true. | `bool` | `true` | no |
+| <a name="input_vm_agent_platform_updates_enabled"></a> [vm\_agent\_platform\_updates\_enabled](#input\_vm\_agent\_platform\_updates\_enabled) | (DEPRECATED - remove in next major version bump) Enable or disable VM Agent platform updates. Defaults to true. | `bool` | `true` | no |
 | <a name="input_vm_extension"></a> [vm\_extension](#input\_vm\_extension) | Argument to create `azurerm_virtual_machine_extension` resource, the argument descriptions could be found at [the document](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_machine_extension). | <pre>object({<br>    name                        = string<br>    publisher                   = string<br>    type                        = string<br>    type_handler_version        = string<br>    auto_upgrade_minor_version  = optional(bool)<br>    automatic_upgrade_enabled   = optional(bool)<br>    failure_suppression_enabled = optional(bool, false)<br>    settings                    = optional(string)<br>    protected_settings          = optional(string)<br>    protected_settings_from_key_vault = optional(object({<br>      secret_url      = string<br>      source_vault_id = string<br>    }))<br>  })</pre> | `null` | no |
 | <a name="input_volume_type"></a> [volume\_type](#input\_volume\_type) | Value for which disks to encrypt. Defaults to All. | `string` | `"All"` | no |
 | <a name="input_vtpm_enabled"></a> [vtpm\_enabled](#input\_vtpm\_enabled) | Enable or disable Virtual Trusted Platform Module (vTPM) for the VM. | `bool` | `true` | no |
@@ -139,6 +139,15 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.7.3 (2025-04-15)
+* PR [#18](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/18) - Remove attribute which is now read-only
+
+```
+Due to a breaking change in the Azure API the vm_agent_platform_updates_enabled field is now a Read-Only field that is controlled by the platform. Its value cannot be set, modified, or updated.
+
+Remove the variable in the next major bump of the module.
+```
+
 ## 1.7.2 (2025-01-27)
 * PR [#15](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/15) - windows: update aad vm extension to v2
 
