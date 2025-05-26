@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.7.3"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.7.4"
 
   # also any inputs for the module (see below)
 }
@@ -83,6 +83,7 @@ No modules.
 | <a name="input_datadisks"></a> [datadisks](#input\_datadisks) | The disks to create and attach | <pre>map(object({<br>    size          = string<br>    type          = string<br>    caching       = string<br>    lun           = number<br>    override_name = optional(string, null)<br>  }))</pre> | `{}` | no |
 | <a name="input_dedicated_host_id"></a> [dedicated\_host\_id](#input\_dedicated\_host\_id) | The ID of a Dedicated Host where this machine should be run on. | `string` | `null` | no |
 | <a name="input_disable_password_authentication"></a> [disable\_password\_authentication](#input\_disable\_password\_authentication) | Should Password Authentication be disabled on this Virtual Machine? Defaults to true. Only valid for Linux Virtual Machines. | `bool` | `true` | no |
+| <a name="input_disk_controller_type"></a> [disk\_controller\_type](#input\_disk\_controller\_type) | The disk controller type for the VM. Possible values are 'SCSI' and 'NVMe'. Defaults to 'SCSI'. | `string` | `null` | no |
 | <a name="input_dns_servers"></a> [dns\_servers](#input\_dns\_servers) | List of dns servers to use for network interface | `list(string)` | `[]` | no |
 | <a name="input_enable_aad_login"></a> [enable\_aad\_login](#input\_enable\_aad\_login) | Set to true if you want to enable AAD Login VM extension | `bool` | `false` | no |
 | <a name="input_enable_accelerated_networking"></a> [enable\_accelerated\_networking](#input\_enable\_accelerated\_networking) | Should Accelerated Networking be enabled? Defaults to false. | `bool` | `false` | no |
@@ -139,6 +140,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.7.4 (2025-05-26)
+* PR [#19](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/19) - Support inputting disk_controller_type
+
+```
+- **Support v6 image skus**
+```
+
 ## 1.7.3 (2025-04-15)
 * PR [#18](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/18) - Remove attribute which is now read-only
 
