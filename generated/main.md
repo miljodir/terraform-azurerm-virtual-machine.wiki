@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.7.4"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.7.5"
 
   # also any inputs for the module (see below)
 }
@@ -92,7 +92,7 @@ No modules.
 | <a name="input_enable_managed_identity"></a> [enable\_managed\_identity](#input\_enable\_managed\_identity) | Set to true if the machine should be equipped with a managed identity. Defaults to false. | `bool` | `false` | no |
 | <a name="input_encrypt_operation"></a> [encrypt\_operation](#input\_encrypt\_operation) | Value for which encrypt operation. Defaults to EnableEncryption. | `string` | `"EnableEncryption"` | no |
 | <a name="input_encryption_algorithm"></a> [encryption\_algorithm](#input\_encryption\_algorithm) | Encryption Algorithm. Defaults to RSA-OAEP. | `string` | `"RSA-OAEP"` | no |
-| <a name="input_encryption_at_host_enabled"></a> [encryption\_at\_host\_enabled](#input\_encryption\_at\_host\_enabled) | Enable or disable encryption at host. Cannot be used with Azure Disk Encryption. Defaults to false. | `bool` | `false` | no |
+| <a name="input_encryption_at_host_enabled"></a> [encryption\_at\_host\_enabled](#input\_encryption\_at\_host\_enabled) | Enable or disable encryption at host. Cannot be used with Azure Disk Encryption. Defaults to false. | `bool` | `true` | no |
 | <a name="input_encryption_key_url"></a> [encryption\_key\_url](#input\_encryption\_key\_url) | URL to Key Encrypt Key (KEK) | `string` | `""` | no |
 | <a name="input_encryption_key_vault_id"></a> [encryption\_key\_vault\_id](#input\_encryption\_key\_vault\_id) | Key vault id if encrypting disks. Remember to allow for disk encryption usage. | `string` | `null` | no |
 | <a name="input_encryption_key_vault_uri"></a> [encryption\_key\_vault\_uri](#input\_encryption\_key\_vault\_uri) | Key vault uri if encrypting disks. Must be in same subscription. | `string` | `null` | no |
@@ -140,6 +140,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.7.5 (2025-06-27)
+* PR [#20](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/20) - Enable encryption by default
+
+```
+Enables host level encryption by default
+```
+
 ## 1.7.4 (2025-05-26)
 * PR [#19](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/19) - Support inputting disk_controller_type
 
