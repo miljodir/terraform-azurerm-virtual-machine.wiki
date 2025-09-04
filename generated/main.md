@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.7.8"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.8.0"
 
   # also any inputs for the module (see below)
 }
@@ -48,6 +48,7 @@ No modules.
 | [azurerm_linux_virtual_machine.linux_vm](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_virtual_machine) | resource |
 | [azurerm_maintenance_assignment_virtual_machine.main](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/maintenance_assignment_virtual_machine) | resource |
 | [azurerm_managed_disk.datadisks_create](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/managed_disk) | resource |
+| [azurerm_managed_disk.osdisk_create](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/managed_disk) | resource |
 | [azurerm_network_interface.nic](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_interface) | resource |
 | [azurerm_role_assignment.role](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_virtual_machine_data_disk_attachment.datadisks_attach](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_machine_data_disk_attachment) | resource |
@@ -105,10 +106,12 @@ No modules.
 | <a name="input_location"></a> [location](#input\_location) | The Azure Region in which all resources should be created | `string` | `"norwayeast"` | no |
 | <a name="input_maintenance_configuration_id"></a> [maintenance\_configuration\_id](#input\_maintenance\_configuration\_id) | The ID of the Maintenance Configuration to use for this Virtual Machine. patch\_mode must be set to AutomaticByPlatform. | `string` | `null` | no |
 | <a name="input_managed_identity_roles"></a> [managed\_identity\_roles](#input\_managed\_identity\_roles) | List of roles to assign to the managed identity | <pre>map(object({<br>    role_definition_name = string<br>    scope                = string<br>  }))</pre> | `{}` | no |
+| <a name="input_nic_name"></a> [nic\_name](#input\_nic\_name) | Override the network interface name. If not set, the name will be generated from the virtual machine name. | `string` | `null` | no |
 | <a name="input_os_disk_name"></a> [os\_disk\_name](#input\_os\_disk\_name) | Override the OS disk name. If not set, the name will be generated from the virtual machine name. | `string` | `null` | no |
 | <a name="input_os_disk_size_gb"></a> [os\_disk\_size\_gb](#input\_os\_disk\_size\_gb) | Override the OS disk size the size used in the image this Virtual Machine is sourced from. | `number` | `null` | no |
 | <a name="input_os_disk_storage_account_type"></a> [os\_disk\_storage\_account\_type](#input\_os\_disk\_storage\_account\_type) | The Type of Storage Account which should back this the Internal OS Disk. Possible values include Standard\_LRS, StandardSSD\_LRS and Premium\_LRS. | `string` | `"Premium_LRS"` | no |
 | <a name="input_os_flavor"></a> [os\_flavor](#input\_os\_flavor) | Specify the flavor of the operating system image to deploy Virtual Machine. Valid values are `windows` and `linux` | `string` | `"windows"` | no |
+| <a name="input_osdisk"></a> [osdisk](#input\_osdisk) | Optional custom osdisk settings. This setting should only be used when the VM is created from a snapshot | <pre>object({<br>    create_option = optional(string, "Copy")<br>    override_name = optional(string, null)<br>  })</pre> | `null` | no |
 | <a name="input_patch_assessment_mode"></a> [patch\_assessment\_mode](#input\_patch\_assessment\_mode) | Possible values are ImageDefault, AutomaticByPlatform | `string` | `"AutomaticByPlatform"` | no |
 | <a name="input_patch_mode"></a> [patch\_mode](#input\_patch\_mode) | Possible values are Manual, AutomaticByOS, AutomaticByPlatform and ImageDefault | `string` | `"AutomaticByPlatform"` | no |
 | <a name="input_private_ip_address"></a> [private\_ip\_address](#input\_private\_ip\_address) | The Static IP Address which should be used. This is valid only when `private_ip_address_allocation` is set to `Static` | `string` | `null` | no |
@@ -140,6 +143,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.8.0 (2025-09-04)
+* PR [#24](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/24) - Support osdisk
+
+```
+Support osdisk
+```
+
 ## 1.7.8 (2025-06-29)
 * PR [#23](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/23) - Update default sku to more modern hardware
 
