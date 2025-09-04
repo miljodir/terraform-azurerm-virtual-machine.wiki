@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.8.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.8.1"
 
   # also any inputs for the module (see below)
 }
@@ -143,6 +143,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.8.1 (2025-09-04)
+* PR [#25](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/25) - No rename of network interface config
+
+```
+ip configuration cannot be renamed after creation
+```
+
 ## 1.8.0 (2025-09-04)
 * PR [#24](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/24) - Support osdisk
 
