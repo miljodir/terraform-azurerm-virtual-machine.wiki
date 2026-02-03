@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.9.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.10.0"
 
   # also any inputs for the module (see below)
 }
@@ -25,7 +25,7 @@ module "main" {
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.5 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.14 |
 | <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | > 3.0, < 5.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.5 |
 
@@ -35,6 +35,7 @@ module "main" {
 |------|---------|
 | <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | > 3.0, < 5.0 |
 | <a name="provider_random"></a> [random](#provider\_random) | ~> 3.5 |
+| <a name="provider_terraform"></a> [terraform](#provider\_terraform) | n/a |
 | <a name="provider_tls"></a> [tls](#provider\_tls) | n/a |
 
 ## Modules
@@ -61,6 +62,7 @@ No modules.
 | [azurerm_virtual_machine_extension.extension](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_machine_extension) | resource |
 | [azurerm_windows_virtual_machine.win_vm](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/windows_virtual_machine) | resource |
 | [random_password.passwd](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/password) | resource |
+| [terraform_data.power_action_gate](https://registry.terraform.io/providers/hashicorp/terraform/latest/docs/resources/data) | resource |
 | [tls_private_key.rsa](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/private_key) | resource |
 
 ## Inputs
@@ -125,6 +127,7 @@ No modules.
 | <a name="input_virtual_machine_size"></a> [virtual\_machine\_size](#input\_virtual\_machine\_size) | The Virtual Machine SKU for the Virtual Machine, Default is Standard\_B2as\_v2 | `string` | `"Standard_B2as_v2"` | no |
 | <a name="input_vm_agent_platform_updates_enabled"></a> [vm\_agent\_platform\_updates\_enabled](#input\_vm\_agent\_platform\_updates\_enabled) | (DEPRECATED - remove in next major version bump) Enable or disable VM Agent platform updates. Defaults to true. | `bool` | `true` | no |
 | <a name="input_vm_extension"></a> [vm\_extension](#input\_vm\_extension) | Argument to create `azurerm_virtual_machine_extension` resource, the argument descriptions could be found at [the document](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_machine_extension). | <pre>object({<br>    name                        = string<br>    publisher                   = string<br>    type                        = string<br>    type_handler_version        = string<br>    auto_upgrade_minor_version  = optional(bool)<br>    automatic_upgrade_enabled   = optional(bool)<br>    failure_suppression_enabled = optional(bool, false)<br>    settings                    = optional(string)<br>    protected_settings          = optional(string)<br>    protected_settings_from_key_vault = optional(object({<br>      secret_url      = string<br>      source_vault_id = string<br>    }))<br>  })</pre> | `null` | no |
+| <a name="input_vm_power_action"></a> [vm\_power\_action](#input\_vm\_power\_action) | The power action to perform on the VM. Possible values are 'power\_on', 'power\_off', or 'restart'. If not specified, no power action is taken. | `string` | `"power_on"` | no |
 | <a name="input_volume_type"></a> [volume\_type](#input\_volume\_type) | Value for which disks to encrypt. Defaults to All. | `string` | `"All"` | no |
 | <a name="input_vtpm_enabled"></a> [vtpm\_enabled](#input\_vtpm\_enabled) | Enable or disable Virtual Trusted Platform Module (vTPM) for the VM. | `bool` | `true` | no |
 | <a name="input_windows_distribution_name"></a> [windows\_distribution\_name](#input\_windows\_distribution\_name) | Variable to pick an OS flavour for Windows based VM. | `string` | `"windows2025az"` | no |
@@ -143,6 +146,14 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.10.0 (2026-02-03)
+* PR [#29](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/29) - Add VM power management via vm_power_action variable
+
+```
+Added vm_power_action variable to control VM power state (power_on, power_off, restart).
+Action executes after extension operations complete. Requires Terraform >= 1.14.
+```
+
 ## 1.9.0 (2025-09-19)
 * PR [#27](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/27) - Remove deprecated param
 
