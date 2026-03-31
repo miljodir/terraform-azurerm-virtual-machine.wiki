@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.10.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-machine?ref=1.10.1"
 
   # also any inputs for the module (see below)
 }
@@ -146,6 +146,15 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.10.1 (2026-03-31)
+* PR [#30](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/30) - Do not power on for changes only needed for initial setup
+
+```
+The session registrations token is only used on first registration, not for every time it is rotated. Avoid turning on the VMs just because the token has been rotated.
+
+https://learn.microsoft.com/en-us/azure/virtual-desktop/add-session-hosts-host-pool?tabs=portal%2Cgui&pivots=host-pool-standard#generate-a-registration-key
+```
+
 ## 1.10.0 (2026-02-03)
 * PR [#29](https://github.com/miljodir/terraform-azurerm-virtual-machine/pull/29) - Add VM power management via vm_power_action variable
 
